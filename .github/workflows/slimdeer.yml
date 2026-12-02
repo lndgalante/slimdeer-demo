@@ -1,0 +1,16 @@
+# .github/workflows/slimdeer.yml
+name: Images
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write # only needed when comment: "true"
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: lndgalante/oxlint-plugin-slimdeer@v0.6.8
+        with:
+          comment: "true"
